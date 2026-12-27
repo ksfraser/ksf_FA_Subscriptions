@@ -119,11 +119,12 @@ class hooks_ksf_FA_Subscriptions extends hooks {
         chdir($prev_dir);
         if ($return_code !== 0) {
             if (function_exists('hook_invoke_all')) {
-                hook_invoke_all('ksf_log', [
+                $payload = [
                     'module' => $this->module_name,
                     'level' => 'error',
                     'message' => 'ksf_FA_Subscriptions: composer install failed: ' . implode("\n", $output),
-                ]);
+                ];
+                hook_invoke_all('ksf_log', $payload);
             }
         }
     }
